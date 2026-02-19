@@ -227,7 +227,7 @@ body.menu-active .menu-toggle span:nth-child(3) {
     z-index: 100000;
     /* Extreme priority */
     transition: left 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-    padding: 100px 40px 40px;
+    padding: 60px 40px 40px;
     box-shadow: 20px 0 60px rgba(0, 0, 0, 0.2);
     display: flex;
     flex-direction: column;
@@ -838,14 +838,13 @@ body.menu-active .menu-toggle span:nth-child(3) {
     position: relative;
     z-index: 2;
     color: var(--text-dark);
-    transform: translateY(20px);
-    opacity: 0;
+    transform: translateY(0);
+    opacity: 1;
     transition: all 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
-.new-arrivals:hover .banner-overlay {
-    transform: translateY(0);
-    opacity: 1;
+.arrival-banner:hover .banner-overlay {
+    transform: scale(1.02);
 }
 
 .banner-tag {
@@ -2928,15 +2927,14 @@ body.menu-active .menu-toggle span:nth-child(3) {
         background: #fff !important;
         border-bottom: 1px solid rgba(0, 0, 0, 0.08) !important;
         display: flex !important;
-        justify-content: flex-start !important;
+        justify-content: space-between !important;
         align-items: center !important;
-        gap: 0 !important;
     }
 
     .header-left {
         display: flex !important;
         align-items: center !important;
-        gap: 15px !important;
+        justify-content: space-between !important;
         width: 100% !important;
         flex: 1 !important;
     }
@@ -2945,6 +2943,7 @@ body.menu-active .menu-toggle span:nth-child(3) {
         display: flex !important;
         visibility: visible !important;
         opacity: 1 !important;
+        order: 2 !important;
     }
 
     .main-nav,
@@ -2954,11 +2953,16 @@ body.menu-active .menu-toggle span:nth-child(3) {
     }
 
     .logo {
-        font-size: 20px !important;
-        font-weight: 700 !important;
-        margin-left: 10px !important;
-        flex: none !important;
-        white-space: nowrap !important;
+        display: flex !important;
+        align-items: center !important;
+        order: 1 !important;
+        margin-left: 0 !important;
+        height: 50px !important;
+    }
+
+    .logo img {
+        height: 100% !important;
+        width: auto !important;
     }
 
     /* Hero Section Mobile */
@@ -3016,7 +3020,17 @@ body.menu-active .menu-toggle span:nth-child(3) {
     }
 
     .arrival-banner {
-        min-height: 250px !important;
+        min-height: auto !important;
+        padding: 30px 15px !important;
+    }
+
+    .banner-img-container {
+        height: 250px !important;
+        margin-bottom: 20px !important;
+    }
+
+    .banner-overlay h2 {
+        font-size: 1.8rem !important;
     }
 
     .product-grid {

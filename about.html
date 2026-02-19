@@ -304,14 +304,38 @@
         }
 
         @media (max-width: 991px) {
+            .about-hero {
+                height: auto !important;
+                min-height: 400px !important;
+                padding-top: 100px !important;
+                /* Extra space for fixed header */
+                padding-bottom: 80px !important;
+                display: block !important;
+                /* Switch from flex to block for safer flow on small screens */
+            }
+
             .two-col {
                 grid-template-columns: 1fr;
                 gap: 50px;
             }
 
             .stats-grid {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 40px;
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 25px !important;
+                padding: 40px 20px !important;
+                margin: 40px 0 !important;
+            }
+
+            .stat-item {
+                background: rgba(255, 255, 255, 0.05);
+                /* Subtle card effect */
+                padding: 30px 15px;
+                border-radius: 20px;
+                backdrop-filter: blur(5px);
+            }
+
+            .stat-item h2 {
+                font-size: 2.5rem !important;
             }
 
             .values-grid {
@@ -321,7 +345,13 @@
 
         @media (max-width: 576px) {
             .stats-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr !important;
+                gap: 20px !important;
+                padding: 40px 15px !important;
+            }
+
+            .stat-item h2 {
+                font-size: 2.2rem !important;
             }
         }
     </style>
@@ -359,9 +389,7 @@
         <button class="sidebar-close" title="Close Menu">
             <i data-lucide="x"></i>
         </button>
-        <a href="index.html" class="sidebar-logo" style="text-decoration: none;">
-            <img src="imges/glem logo.png" alt="Glem House Logo">
-        </a>
+
         <nav>
             <ul class="sidebar-links">
                 <li><a href="index.html">Home</a></li>
