@@ -196,6 +196,159 @@
                 aspect-ratio: 1 / 1;
             }
         }
+
+        /* Product Modal Styles */
+        .product-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .product-modal-content {
+            background: #ffffff;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 800px;
+            position: relative;
+            transform: translateY(30px);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-modal.show .product-modal-content {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .product-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            color: #64748b;
+            cursor: pointer;
+            z-index: 10;
+            transition: color 0.2s;
+        }
+
+        .product-modal-close:hover {
+            color: #0f172a;
+        }
+
+        .product-modal-body {
+            display: flex;
+            flex-direction: row;
+        }
+
+        .product-modal-image {
+            flex: 1;
+            background: #f8fafc;
+            padding: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .product-modal-image img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: contain;
+        }
+
+        .product-modal-details {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .modal-category {
+            color: #00d9d9;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #0f172a;
+            margin-bottom: 20px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        .modal-description {
+            color: #64748b;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .modal-contact {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #00d9d9;
+            padding: 12px 25px;
+            border-radius: 30px;
+            width: fit-content;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 217, 217, 0.3);
+        }
+
+        .modal-contact:hover {
+            background: #00b3b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 217, 217, 0.4);
+        }
+
+        .modal-contact i {
+            color: white;
+        }
+
+        .modal-phone {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .product-modal-body {
+                flex-direction: column;
+            }
+
+            .product-modal-image {
+                padding: 20px;
+            }
+
+            .product-modal-image img {
+                max-height: 250px;
+            }
+
+            .product-modal-details {
+                padding: 30px 20px;
+            }
+        }
     </style>
 </head>
 
@@ -366,6 +519,28 @@
                 </div>
             </div>
         </section>
+
+        <!-- Product Modal -->
+        <div id="productModal" class="product-modal">
+            <div class="product-modal-content">
+                <button class="product-modal-close" id="modalClose">&times;</button>
+                <div class="product-modal-body">
+                    <div class="product-modal-image">
+                        <img id="modalImg" src="" alt="Product Image">
+                    </div>
+                    <div class="product-modal-details">
+                        <span id="modalCategory" class="modal-category"></span>
+                        <h2 id="modalTitle" class="modal-title"></h2>
+                        <p class="modal-description">Explore our premium range of cleaning solutions. This product is
+                            designed for effective and efficient results, ensuring a pristine environment.</p>
+                        <a href="tel:05223662432 " class="modal-contact">
+                            <i data-lucide="phone"></i>
+                            <span class="modal-phone">Call: 05223662432 </span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
     </main>
 
     <footer class="site-footer">
@@ -383,11 +558,11 @@
                         </li>
                         <li>
                             <i data-lucide="phone"></i>
-                            <span>0123 456 789</span>
+                            <span>05223662432 </span>
                         </li>
                         <li>
                             <i data-lucide="mail"></i>
-                            <span>demo@gmail.com</span>
+                            <span>hr@glemhouse.com</span>
                         </li>
                     </ul>
                 </div>
@@ -471,6 +646,46 @@
         }, observerOptions);
 
         document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+
+        // Product Modal Logic
+        const modal = document.getElementById('productModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalImg = document.getElementById('modalImg');
+        const modalCategory = document.getElementById('modalCategory');
+        const modalTitle = document.getElementById('modalTitle');
+        const galleryCards = document.querySelectorAll('.gallery-card');
+
+        galleryCards.forEach(card => {
+            card.style.cursor = 'pointer';
+            card.addEventListener('click', () => {
+                const img = card.querySelector('img').src;
+                const category = card.querySelector('.gallery-overlay span').textContent;
+                const title = card.querySelector('.gallery-overlay h3').textContent;
+
+                modalImg.src = img;
+                modalCategory.textContent = category;
+                modalTitle.textContent = title;
+
+                modal.classList.add('show');
+                document.body.style.overflow = 'hidden';
+
+                if (window.lucide) {
+                    lucide.createIcons();
+                }
+            });
+        });
+
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('show');
+            document.body.style.overflow = '';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('show');
+                document.body.style.overflow = '';
+            }
+        });
     </script>
 </body>
 
